@@ -1,0 +1,22 @@
+{
+  "id": "011",
+  "title": "配列の総和",
+  "difficulty": 2,
+  "category": "配列",
+  "code": "大域: 整数型の配列: a ← {2, 4, 6, 8}\n○整数型: goukei()\n  整数型: i, sum\n  sum ← 0\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    sum ← sum + a[i]\n  endfor\n  return sum",
+  "questionText": "関数 goukei を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "16" }, { "text": "20" }, { "text": "24" }, { "text": "18" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "sum"],
+    "steps": [
+      { "step": 1, "line": 4, "values": { "sum": { "kind": "number", "value": 0 } } },
+      { "step": 2, "line": 6, "values": { "i": { "kind": "number", "value": 1 }, "sum": { "kind": "number", "value": 2 } } },
+      { "step": 3, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "sum": { "kind": "number", "value": 6 } } },
+      { "step": 4, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "sum": { "kind": "number", "value": 12 } } },
+      { "step": 5, "line": 6, "values": { "i": { "kind": "number", "value": 4 }, "sum": { "kind": "number", "value": 20 } } }
+    ]
+  },
+  "explanation": "配列 a の要素番号は 1 から始まります。a[1] から a[4] までを順に sum に加えると、2 + 4 + 6 + 8 = 20 になります。要素数が 4 のとき、ループは 1 から 4 まで（両端を含む）4 回回ります。",
+  "reference": "syntax-array"
+}

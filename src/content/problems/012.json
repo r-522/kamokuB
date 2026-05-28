@@ -1,0 +1,42 @@
+{
+  "id": "012",
+  "title": "配列の反転（手続）",
+  "difficulty": 3,
+  "category": "配列",
+  "code": "大域: 整数型の配列: a ← {1, 2, 3, 4}\n○reverse()\n  整数型: i, tmp, n\n  n ← 4\n  for (i を 1 から n ÷ 2 まで 1 ずつ増やす)\n    tmp ← a[i]\n    a[i] ← a[n - i + 1]\n    a[n - i + 1] ← tmp\n  endfor",
+  "questionText": "手続 reverse を呼び出した後、大域配列 a の内容はどれになりますか。",
+  "choices": [
+    { "text": "{1, 2, 3, 4}" },
+    { "text": "{4, 3, 2, 1}" },
+    { "text": "{2, 1, 4, 3}" },
+    { "text": "{4, 2, 3, 1}" }
+  ],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "tmp", "a"],
+    "steps": [
+      { "step": 1, "line": 6, "values": {
+        "i": { "kind": "number", "value": 1 },
+        "tmp": { "kind": "number", "value": 1 },
+        "a": { "kind": "array", "value": [
+          { "kind": "number", "value": 4 },
+          { "kind": "number", "value": 2 },
+          { "kind": "number", "value": 3 },
+          { "kind": "number", "value": 1 }
+        ] }
+      } },
+      { "step": 2, "line": 6, "values": {
+        "i": { "kind": "number", "value": 2 },
+        "tmp": { "kind": "number", "value": 2 },
+        "a": { "kind": "array", "value": [
+          { "kind": "number", "value": 4 },
+          { "kind": "number", "value": 3 },
+          { "kind": "number", "value": 2 },
+          { "kind": "number", "value": 1 }
+        ] }
+      } }
+    ]
+  },
+  "explanation": "両端の要素を中心に向けて入れ替えます。n = 4、n ÷ 2 = 2 なので、i は 1 と 2 の 2 回だけ動かせば全体が反転します。i 番目と (n − i + 1) 番目の要素を tmp を介して交換すると、{1,2,3,4} → {4,2,3,1} → {4,3,2,1} となります。戻り値が無いので「手続」です。",
+  "reference": "syntax-array"
+}

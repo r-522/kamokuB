@@ -1,0 +1,22 @@
+{
+  "id": "023",
+  "title": "最小値の位置を探す",
+  "difficulty": 3,
+  "category": "探索",
+  "code": "大域: 整数型の配列: a ← {4, 2, 7, 1, 5}\n○整数型: minpos()\n  整数型: i, m\n  m ← 1\n  for (i を 2 から 5 まで 1 ずつ増やす)\n    if (a[i] < a[m])\n      m ← i\n    endif\n  endfor\n  return m",
+  "questionText": "関数 minpos を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "2" }, { "text": "4" }, { "text": "1" }, { "text": "7" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "m"],
+    "steps": [
+      { "step": 1, "line": 4, "values": { "m": { "kind": "number", "value": 1 } } },
+      { "step": 2, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "m": { "kind": "number", "value": 2 } } },
+      { "step": 3, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "m": { "kind": "number", "value": 2 } } },
+      { "step": 4, "line": 6, "values": { "i": { "kind": "number", "value": 4 }, "m": { "kind": "number", "value": 4 } } },
+      { "step": 5, "line": 6, "values": { "i": { "kind": "number", "value": 5 }, "m": { "kind": "number", "value": 4 } } }
+    ]
+  },
+  "explanation": "m に「現在の最小値の位置」を保持します。初期値を 1 とし、2 番目以降を順に比べて、より小さい値があれば m を更新します。a[2] = 2 < a[1] = 4 で m = 2、a[4] = 1 < a[2] = 2 で m = 4 と更新され、最終的に最小値 1 の位置 4 が戻り値です。返すのは値ではなく位置（要素番号）であることに注意してください。",
+  "reference": "syntax-search"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "009",
+  "title": "二重ループの実行回数",
+  "difficulty": 3,
+  "category": "繰返し",
+  "code": "○整数型: f()\n  整数型: i, j, count\n  count ← 0\n  for (i を 1 から 3 まで 1 ずつ増やす)\n    for (j を 1 から 3 まで 1 ずつ増やす)\n      count ← count + 1\n    endfor\n  endfor\n  return count",
+  "questionText": "関数 f を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "6" }, { "text": "9" }, { "text": "3" }, { "text": "12" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "j", "count"],
+    "steps": [
+      { "step": 1, "line": 3, "values": { "count": { "kind": "number", "value": 0 } } },
+      { "step": 2, "line": 6, "values": { "i": { "kind": "number", "value": 1 }, "j": { "kind": "number", "value": 1 }, "count": { "kind": "number", "value": 1 } } },
+      { "step": 3, "line": 6, "values": { "i": { "kind": "number", "value": 1 }, "j": { "kind": "number", "value": 2 }, "count": { "kind": "number", "value": 2 } } },
+      { "step": 4, "line": 6, "values": { "i": { "kind": "number", "value": 1 }, "j": { "kind": "number", "value": 3 }, "count": { "kind": "number", "value": 3 } } },
+      { "step": 5, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "j": { "kind": "number", "value": 1 }, "count": { "kind": "number", "value": 4 } } },
+      { "step": 6, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "j": { "kind": "number", "value": 2 }, "count": { "kind": "number", "value": 5 } } },
+      { "step": 7, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "j": { "kind": "number", "value": 3 }, "count": { "kind": "number", "value": 6 } } },
+      { "step": 8, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "j": { "kind": "number", "value": 1 }, "count": { "kind": "number", "value": 7 } } },
+      { "step": 9, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "j": { "kind": "number", "value": 2 }, "count": { "kind": "number", "value": 8 } } },
+      { "step": 10, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "j": { "kind": "number", "value": 3 }, "count": { "kind": "number", "value": 9 } } }
+    ]
+  },
+  "explanation": "外側のループ（i が 1〜3）が 3 回、内側のループ（j が 1〜3）が 3 回なので、count ← count + 1 は 3 × 3 = 9 回実行されます。二重ループの実行回数は、それぞれの繰返し回数の積です。",
+  "reference": "syntax-loop"
+}

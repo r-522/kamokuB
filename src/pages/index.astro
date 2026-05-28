@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StudyApp from '../components/StudyApp';
+import type { Problem, ReferenceDoc } from '../lib/types';
+
+// 問題を読み込み、島へ渡せる素のデータ（entry.data）にして id 順に並べる。
+const problemEntries = await getCollection('problems');
+const problems: Problem[] = problemEntries
+  .map((entry) => entry.data as Problem)
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+// 解説（Markdown）はビルド時に HTML 化され rendered.html に入る。これを島へ渡す。
+// WHY 型アサーション: rendered は content layer の内部プロパティで公開型に現れないため。
+const referenceEntries = await getCollection('references');
+const references: ReferenceDoc[] = referenceEntries
+  .map((entry) => {
+    const rendered = (entry as unknown as { rendered?: { html?: string } })
+      .rendered;
+    return {
+      id: entry.id,
+      title: entry.data.title,
+      category: entry.data.category,
+      summary: entry.data.summary,
+      html: rendered?.html ?? '',
+    };
+  })
+  .sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<BaseLayout>
+  <StudyApp client:load problems={problems} references={references} />
+</BaseLayout>

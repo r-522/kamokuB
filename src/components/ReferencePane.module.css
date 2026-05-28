@@ -1,0 +1,71 @@
+.pane {
+  font-size: var(--fs-base);
+}
+
+.heading {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-md);
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: var(--space-2);
+}
+
+.empty {
+  color: var(--color-muted);
+}
+
+/* 以下は dangerouslySetInnerHTML で挿入される Markdown 由来の要素を整える。 */
+.doc h2 {
+  font-size: var(--fs-base);
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--color-accent);
+}
+
+.doc h3 {
+  font-size: var(--fs-base);
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.doc p {
+  margin: 0 0 var(--space-2);
+}
+
+.doc ul {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.doc li {
+  margin-bottom: var(--space-1);
+}
+
+.doc pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  overflow-x: auto;
+  font-size: var(--fs-sm);
+}
+
+.doc code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.doc :not(pre) > code {
+  background: var(--color-accent-soft);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.doc blockquote {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.doc blockquote p {
+  margin: 0;
+}

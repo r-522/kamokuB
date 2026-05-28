@@ -1,0 +1,20 @@
+{
+  "id": "021",
+  "title": "線形探索",
+  "difficulty": 2,
+  "category": "探索",
+  "code": "大域: 整数型の配列: a ← {5, 3, 8, 1, 9}\n○整数型: search(整数型: key)\n  整数型: i\n  for (i を 1 から 5 まで 1 ずつ増やす)\n    if (a[i] = key)\n      return i\n    endif\n  endfor\n  return -1",
+  "questionText": "search(8) を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "2" }, { "text": "3" }, { "text": "8" }, { "text": "-1" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i"],
+    "steps": [
+      { "step": 1, "line": 5, "values": { "i": { "kind": "number", "value": 1 } } },
+      { "step": 2, "line": 5, "values": { "i": { "kind": "number", "value": 2 } } },
+      { "step": 3, "line": 5, "values": { "i": { "kind": "number", "value": 3 } } }
+    ]
+  },
+  "explanation": "線形探索は配列を先頭から順に調べていき、最初に一致した位置（要素番号）を返します。a[1] = 5、a[2] = 3、a[3] = 8 で一致するので 3 を返します。返るのは値そのものではなく「要素番号」である点に注意してください。",
+  "reference": "syntax-search"
+}

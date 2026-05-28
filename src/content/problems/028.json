@@ -1,0 +1,12 @@
+{
+  "id": "028",
+  "title": "キューの基本操作（FIFO）",
+  "difficulty": 3,
+  "category": "スタック・キュー",
+  "code": "大域: 整数型の配列: queue ← {0, 0, 0, 0, 0}\n大域: 整数型: front ← 1\n大域: 整数型: rear ← 0\n○enqueue(整数型: x)\n  rear ← rear + 1\n  queue[rear] ← x\n○整数型: dequeue()\n  整数型: x\n  x ← queue[front]\n  front ← front + 1\n  return x",
+  "questionText": "初期状態から enqueue(2), enqueue(4), dequeue(), enqueue(6), dequeue() を順に実行したとき、最後の dequeue() の戻り値はいくつになりますか。",
+  "choices": [{ "text": "2" }, { "text": "4" }, { "text": "6" }, { "text": "0" }],
+  "correctIndex": 1,
+  "explanation": "キューは先入れ先出し（FIFO）です。enqueue で rear 側に追加し、dequeue で front 側から取り出します。enqueue(2), enqueue(4) で queue = [2, 4]、最初の dequeue() は 2 を返し front が進みます。enqueue(6) で末尾に 6 が加わり、次の dequeue() は次に古い値 4 を返します。スタックと違い、入れた順に出てくる点が要点です。",
+  "reference": "syntax-stack-queue"
+}

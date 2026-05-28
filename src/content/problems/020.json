@@ -1,0 +1,20 @@
+{
+  "id": "020",
+  "title": "文字列の反転",
+  "difficulty": 3,
+  "category": "文字列",
+  "code": "大域: 文字列型: s ← \"abc\"\n○文字列型: gyaku()\n  文字列型: r\n  整数型: i\n  r ← \"\"\n  for (i を 1 から 3 まで 1 ずつ増やす)\n    r ← r + s[4 - i]\n  endfor\n  return r",
+  "questionText": "関数 gyaku を呼び出したときの戻り値はどれですか。",
+  "choices": [{ "text": "abc" }, { "text": "cba" }, { "text": "bca" }, { "text": "acb" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "r"],
+    "steps": [
+      { "step": 1, "line": 7, "values": { "i": { "kind": "number", "value": 1 }, "r": { "kind": "string", "value": "c" } } },
+      { "step": 2, "line": 7, "values": { "i": { "kind": "number", "value": 2 }, "r": { "kind": "string", "value": "cb" } } },
+      { "step": 3, "line": 7, "values": { "i": { "kind": "number", "value": 3 }, "r": { "kind": "string", "value": "cba" } } }
+    ]
+  },
+  "explanation": "i が 1, 2, 3 と進むたびに s[4 − i]、すなわち s[3], s[2], s[1] を順に r の末尾に連結します。これで \"c\" → \"cb\" → \"cba\" となり、文字列が反転します。i の動きと添字 4 − i の対応が文字列反転の定番パターンです。",
+  "reference": "syntax-string"
+}

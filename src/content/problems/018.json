@@ -1,0 +1,24 @@
+{
+  "id": "018",
+  "title": "文字列中の特定文字の数",
+  "difficulty": 2,
+  "category": "文字列",
+  "code": "大域: 文字列型: s ← \"banana\"\n○整数型: countA()\n  整数型: i, c\n  c ← 0\n  for (i を 1 から 6 まで 1 ずつ増やす)\n    if (s[i] = \"a\")\n      c ← c + 1\n    endif\n  endfor\n  return c",
+  "questionText": "関数 countA を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "2" }, { "text": "3" }, { "text": "4" }, { "text": "1" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "c"],
+    "steps": [
+      { "step": 1, "line": 4, "values": { "c": { "kind": "number", "value": 0 } } },
+      { "step": 2, "line": 6, "values": { "i": { "kind": "number", "value": 1 }, "c": { "kind": "number", "value": 0 } } },
+      { "step": 3, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "c": { "kind": "number", "value": 1 } } },
+      { "step": 4, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "c": { "kind": "number", "value": 1 } } },
+      { "step": 5, "line": 6, "values": { "i": { "kind": "number", "value": 4 }, "c": { "kind": "number", "value": 2 } } },
+      { "step": 6, "line": 6, "values": { "i": { "kind": "number", "value": 5 }, "c": { "kind": "number", "value": 2 } } },
+      { "step": 7, "line": 6, "values": { "i": { "kind": "number", "value": 6 }, "c": { "kind": "number", "value": 3 } } }
+    ]
+  },
+  "explanation": "文字列の i 番目の文字も配列と同じく 1 から数えます。\"banana\" は s[1] = b, s[2] = a, s[3] = n, s[4] = a, s[5] = n, s[6] = a であり、\"a\" は 3 つ含まれます。文字列の長さがあらかじめ分かっているとして 6 まで回しています。",
+  "reference": "syntax-string"
+}

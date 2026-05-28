@@ -1,0 +1,11 @@
+{
+  "id": "002",
+  "title": "多分岐の値",
+  "difficulty": 1,
+  "category": "分岐",
+  "code": "○整数型: bunki(整数型: x)\n  整数型: y\n  if (x > 10)\n    y ← x × 2\n  elseif (x > 5)\n    y ← x + 2\n  else\n    y ← x - 1\n  endif\n  return y",
+  "questionText": "bunki(8) を呼び出したときの戻り値を、半角数字で答えてください。",
+  "expectedAnswer": "10",
+  "explanation": "x = 8 は x > 10（偽）の次に評価される x > 5（真）に該当します。したがって y ← 8 + 2 = 10 となります。if 〜 elseif 〜 else では、最初に真になった分岐だけが実行され、それより後の条件は評価されません。",
+  "reference": "syntax-branch"
+}

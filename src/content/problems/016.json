@@ -1,0 +1,12 @@
+{
+  "id": "016",
+  "title": "フィボナッチ数",
+  "difficulty": 3,
+  "category": "再帰",
+  "code": "○整数型: fib(整数型: n)\n  if (n ≦ 2)\n    return 1\n  endif\n  return fib(n - 1) + fib(n - 2)",
+  "questionText": "fib(5) を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "3" }, { "text": "5" }, { "text": "8" }, { "text": "4" }],
+  "correctIndex": 1,
+  "explanation": "n ≦ 2 のとき 1 を返します。fib(5) = fib(4) + fib(3) = (fib(3) + fib(2)) + (fib(2) + fib(1)) = ((fib(2) + fib(1)) + 1) + (1 + 1) = ((1 + 1) + 1) + 2 = 5 と計算できます。同じ引数で何度も呼ばれるため、単純な再帰では計算量が指数的に増えます。",
+  "reference": "syntax-recursion"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "024",
+  "title": "バブルソートの1パス",
+  "difficulty": 3,
+  "category": "整列",
+  "code": "大域: 整数型の配列: a ← {3, 1, 2}\n○bubble1()\n  整数型: j, tmp\n  for (j を 1 から 2 まで 1 ずつ増やす)\n    if (a[j] > a[j + 1])\n      tmp ← a[j]\n      a[j] ← a[j + 1]\n      a[j + 1] ← tmp\n    endif\n  endfor",
+  "questionText": "手続 bubble1 を呼び出した後、大域配列 a の内容はどれになりますか。",
+  "choices": [
+    { "text": "{1, 2, 3}" },
+    { "text": "{1, 3, 2}" },
+    { "text": "{3, 1, 2}" },
+    { "text": "{2, 1, 3}" }
+  ],
+  "correctIndex": 0,
+  "traceAnswer": {
+    "columns": ["j", "tmp", "a"],
+    "steps": [
+      { "step": 1, "line": 5, "values": {
+        "j": { "kind": "number", "value": 1 },
+        "tmp": { "kind": "number", "value": 3 },
+        "a": { "kind": "array", "value": [
+          { "kind": "number", "value": 1 },
+          { "kind": "number", "value": 3 },
+          { "kind": "number", "value": 2 }
+        ] }
+      } },
+      { "step": 2, "line": 5, "values": {
+        "j": { "kind": "number", "value": 2 },
+        "tmp": { "kind": "number", "value": 3 },
+        "a": { "kind": "array", "value": [
+          { "kind": "number", "value": 1 },
+          { "kind": "number", "value": 2 },
+          { "kind": "number", "value": 3 }
+        ] }
+      } }
+    ]
+  },
+  "explanation": "隣接する 2 要素を比べて、左のほうが大きければ交換します。{3, 1, 2} → j = 1 で {1, 3, 2} → j = 2 で {1, 2, 3} と変化し、1 回のパスで整列が完了します。tmp は値を一時退避するための変数で、3 行で 1 組の交換を行うのが定石です。",
+  "reference": "syntax-sort"
+}

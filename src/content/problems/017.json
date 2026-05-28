@@ -1,0 +1,11 @@
+{
+  "id": "017",
+  "title": "再帰による総和",
+  "difficulty": 2,
+  "category": "再帰",
+  "code": "○整数型: wa(整数型: n)\n  if (n = 0)\n    return 0\n  endif\n  return n + wa(n - 1)",
+  "questionText": "wa(5) を呼び出したときの戻り値を半角数字で答えてください。",
+  "expectedAnswer": "15",
+  "explanation": "n = 0 で 0 を返し、それ以外は n + wa(n − 1) を返します。wa(5) = 5 + 4 + 3 + 2 + 1 + 0 = 15 となります。基底条件 n = 0 で止まる点に注目してください。負の値を渡すと止まらなくなります。",
+  "reference": "syntax-recursion"
+}

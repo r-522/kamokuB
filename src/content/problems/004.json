@@ -1,0 +1,12 @@
+{
+  "id": "004",
+  "title": "FizzBuzz の分岐",
+  "difficulty": 2,
+  "category": "分岐",
+  "code": "○文字列型: fizz(整数型: n)\n  if (n % 3 = 0 and n % 5 = 0)\n    return \"FizzBuzz\"\n  elseif (n % 3 = 0)\n    return \"Fizz\"\n  elseif (n % 5 = 0)\n    return \"Buzz\"\n  else\n    return \"なし\"\n  endif",
+  "questionText": "fizz(9) を呼び出したときの戻り値はどれですか。",
+  "choices": [{ "text": "Fizz" }, { "text": "Buzz" }, { "text": "FizzBuzz" }, { "text": "なし" }],
+  "correctIndex": 0,
+  "explanation": "9 % 3 = 0 ですが 9 % 5 = 4 なので、最初の条件（3 でも 5 でも割り切れる）は偽です。次の elseif で 9 % 3 = 0 が真になり \"Fizz\" を返します。条件は上から順に評価され、最初に真になった分岐だけが実行されます。",
+  "reference": "syntax-branch"
+}
