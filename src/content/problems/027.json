@@ -1,0 +1,12 @@
+{
+  "id": "027",
+  "title": "スタックの基本操作（LIFO）",
+  "difficulty": 3,
+  "category": "スタック・キュー",
+  "code": "大域: 整数型の配列: stack ← {0, 0, 0, 0, 0}\n大域: 整数型: top ← 0\n○push(整数型: x)\n  top ← top + 1\n  stack[top] ← x\n○整数型: pop()\n  整数型: x\n  x ← stack[top]\n  top ← top - 1\n  return x",
+  "questionText": "初期状態から push(3), push(5), pop(), push(8), pop() を順に実行したとき、最後の pop() の戻り値はいくつになりますか。",
+  "choices": [{ "text": "3" }, { "text": "5" }, { "text": "8" }, { "text": "0" }],
+  "correctIndex": 2,
+  "explanation": "スタックは後入れ先出し（LIFO）です。push(3) で top = 1、push(5) で top = 2 になります。pop() は top 位置の値 5 を返して top = 1 に戻ります。続く push(8) で top = 2、最後の pop() は直前に積まれた 8 を返します。後から入れた値が先に出てくる、皿を積み下ろしする様子と同じです。",
+  "reference": "syntax-stack-queue"
+}

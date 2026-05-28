@@ -1,0 +1,12 @@
+{
+  "id": "029",
+  "title": "スタックの中身の入れ替え",
+  "difficulty": 3,
+  "category": "スタック・キュー",
+  "code": "大域: 整数型の配列: stack ← {0, 0, 0, 0, 0}\n大域: 整数型: top ← 0\n○push(整数型: x)\n  top ← top + 1\n  stack[top] ← x\n○整数型: pop()\n  整数型: x\n  x ← stack[top]\n  top ← top - 1\n  return x",
+  "questionText": "初期状態から push(1), push(2), push(3), pop(), pop(), push(4) を順に実行した後、続けて pop() を呼ぶと何が返りますか。",
+  "choices": [{ "text": "1" }, { "text": "2" }, { "text": "3" }, { "text": "4" }],
+  "correctIndex": 3,
+  "explanation": "push(1), push(2), push(3) で top = 3、中身は底から 1, 2, 3 です。pop() で 3 が出て top = 2、続く pop() で 2 が出て top = 1。ここで push(4) すると top = 2 の位置に 4 が書き込まれます。次の pop() はその 4 を返します。新しく押し込んだ値は古い値の「上」に積まれ、先に取り出される点が LIFO の核心です。",
+  "reference": "syntax-stack-queue"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "006",
+  "title": "境界値の評価",
+  "difficulty": 1,
+  "category": "分岐",
+  "code": "○整数型: kubun(整数型: ten)\n  整数型: hyouka\n  if (ten ≧ 80)\n    hyouka ← 5\n  elseif (ten ≧ 60)\n    hyouka ← 3\n  else\n    hyouka ← 1\n  endif\n  return hyouka",
+  "questionText": "kubun(60) を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "5" }, { "text": "3" }, { "text": "1" }, { "text": "0" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["ten", "hyouka"],
+    "steps": [
+      { "step": 1, "line": 6, "values": { "ten": { "kind": "number", "value": 60 }, "hyouka": { "kind": "number", "value": 3 } } }
+    ]
+  },
+  "explanation": "ten = 60 では、まず ten ≧ 80 が偽になります。次に ten ≧ 60 を評価すると、≧ は等しい場合も真とみなすので成立し、hyouka ← 3 が実行されます。「以上」と「より大きい」の取り違えは頻出の誤りです。",
+  "reference": "syntax-branch"
+}

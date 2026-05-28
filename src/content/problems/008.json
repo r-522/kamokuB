@@ -1,0 +1,22 @@
+{
+  "id": "008",
+  "title": "do-while（後判定）の繰返し",
+  "difficulty": 2,
+  "category": "繰返し",
+  "code": "○整数型: f()\n  整数型: i, sum\n  sum ← 0\n  i ← 1\n  do\n    sum ← sum + i\n    i ← i + 1\n  while (i ≦ 3)\n  return sum",
+  "questionText": "関数 f を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "3" }, { "text": "6" }, { "text": "10" }, { "text": "1" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "sum"],
+    "steps": [
+      { "step": 1, "line": 3, "values": { "sum": { "kind": "number", "value": 0 } } },
+      { "step": 2, "line": 4, "values": { "i": { "kind": "number", "value": 1 }, "sum": { "kind": "number", "value": 0 } } },
+      { "step": 3, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "sum": { "kind": "number", "value": 1 } } },
+      { "step": 4, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "sum": { "kind": "number", "value": 3 } } },
+      { "step": 5, "line": 6, "values": { "i": { "kind": "number", "value": 4 }, "sum": { "kind": "number", "value": 6 } } }
+    ]
+  },
+  "explanation": "do-while は本体を先に実行してから条件を判定する後判定の繰返しです。i = 1 から始めて sum に加え、i を 1 ずつ増やすと、i = 4 のときに i ≦ 3 が偽となり抜けます。1 + 2 + 3 = 6 が戻り値です。最低でも 1 回は本体が実行されるのが do-while の特徴です。",
+  "reference": "syntax-loop"
+}

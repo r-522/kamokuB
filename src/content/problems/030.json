@@ -1,0 +1,12 @@
+{
+  "id": "030",
+  "title": "キューに残る値",
+  "difficulty": 2,
+  "category": "スタック・キュー",
+  "code": "大域: 整数型の配列: queue ← {0, 0, 0, 0, 0}\n大域: 整数型: front ← 1\n大域: 整数型: rear ← 0\n○enqueue(整数型: x)\n  rear ← rear + 1\n  queue[rear] ← x\n○整数型: dequeue()\n  整数型: x\n  x ← queue[front]\n  front ← front + 1\n  return x",
+  "questionText": "初期状態から enqueue(5), enqueue(7), enqueue(9), dequeue(), dequeue() を順に実行した後、続けて dequeue() を呼ぶと何が返りますか。",
+  "choices": [{ "text": "5" }, { "text": "7" }, { "text": "9" }, { "text": "0" }],
+  "correctIndex": 2,
+  "explanation": "enqueue で 5, 7, 9 の順に末尾へ追加します。dequeue() は先頭から取り出すので、2 回呼ぶと 5、7 が順に出てキューに残るのは 9 のみです。次の dequeue() はその 9 を返します。先入れ先出しは行列に並んで待つ状況と同じで、最初に並んだ人が最初に呼ばれます。",
+  "reference": "syntax-stack-queue"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "025",
+  "title": "選択ソート",
+  "difficulty": 4,
+  "category": "整列",
+  "code": "大域: 整数型の配列: a ← {3, 1, 2}\n○selection()\n  整数型: i, j, min, tmp\n  for (i を 1 から 2 まで 1 ずつ増やす)\n    min ← i\n    for (j を i + 1 から 3 まで 1 ずつ増やす)\n      if (a[j] < a[min])\n        min ← j\n      endif\n    endfor\n    tmp ← a[i]\n    a[i] ← a[min]\n    a[min] ← tmp\n  endfor",
+  "questionText": "手続 selection を呼び出した後、大域配列 a の内容はどれになりますか。",
+  "choices": [
+    { "text": "{1, 2, 3}" },
+    { "text": "{1, 3, 2}" },
+    { "text": "{2, 1, 3}" },
+    { "text": "{3, 2, 1}" }
+  ],
+  "correctIndex": 0,
+  "explanation": "選択ソートは「未整列部分の最小値を見つけ、先頭と交換する」を繰り返します。最初の i = 1 では未整列部分の最小値 a[2] = 1 を見つけて a[1] と交換し {1, 3, 2} になります。次の i = 2 では a[3] = 2 と a[2] = 3 を交換し {1, 2, 3} で整列が完了します。",
+  "reference": "syntax-sort"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "007",
+  "title": "while で階乗",
+  "difficulty": 2,
+  "category": "繰返し",
+  "code": "○整数型: kaijou(整数型: n)\n  整数型: result, i\n  result ← 1\n  i ← 1\n  while (i ≦ n)\n    result ← result × i\n    i ← i + 1\n  endwhile\n  return result",
+  "questionText": "kaijou(4) を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "12" }, { "text": "24" }, { "text": "16" }, { "text": "10" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["i", "result"],
+    "steps": [
+      { "step": 1, "line": 3, "values": { "result": { "kind": "number", "value": 1 } } },
+      { "step": 2, "line": 4, "values": { "i": { "kind": "number", "value": 1 }, "result": { "kind": "number", "value": 1 } } },
+      { "step": 3, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "result": { "kind": "number", "value": 1 } } },
+      { "step": 4, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "result": { "kind": "number", "value": 2 } } },
+      { "step": 5, "line": 6, "values": { "i": { "kind": "number", "value": 4 }, "result": { "kind": "number", "value": 6 } } },
+      { "step": 6, "line": 6, "values": { "i": { "kind": "number", "value": 5 }, "result": { "kind": "number", "value": 24 } } }
+    ]
+  },
+  "explanation": "result を 1、i を 1 で初期化し、i が n 以下である間、result に i を掛け、i を 1 増やします。各反復後の result は 1 → 2 → 6 → 24 と変化し、4! = 24 が戻り値です。while は条件にかかわる i を毎回必ず更新しないと無限ループになります。",
+  "reference": "syntax-loop"
+}

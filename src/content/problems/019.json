@@ -1,0 +1,12 @@
+{
+  "id": "019",
+  "title": "回文の判定",
+  "difficulty": 3,
+  "category": "文字列",
+  "code": "大域: 文字列型: s ← \"level\"\n○論理型: kaibun()\n  整数型: i, n\n  n ← 5\n  for (i を 1 から n ÷ 2 まで 1 ずつ増やす)\n    if (s[i] ≠ s[n - i + 1])\n      return false\n    endif\n  endfor\n  return true",
+  "questionText": "関数 kaibun を呼び出したときの戻り値はどちらですか。",
+  "choices": [{ "text": "true" }, { "text": "false" }],
+  "correctIndex": 0,
+  "explanation": "回文は前から読んでも後ろから読んでも同じ文字列です。先頭から n ÷ 2 番目までを、対称な位置 s[n − i + 1] と1組ずつ比べます。\"level\" は s[1] = l と s[5] = l、s[2] = e と s[4] = e がともに一致するため true を返します。n ÷ 2 までで足りるのは、中央の文字（n が奇数のとき）は自身と一致するためです。",
+  "reference": "syntax-string"
+}

@@ -1,0 +1,174 @@
+/*
+ * デザイントークンと基本スタイル。
+ * 方針: 紙の参考書のような情報密度の高い実用的レイアウト。
+ *   - 配色は2〜3色（紙寄りのオフホワイト背景 + 黒に近い文字 + 紺のアクセント1色）。
+ *   - 角丸は控えめ、影はほぼ使わず、境界は1pxの線で表現する。
+ *   - 採点フィードバック用に緑/赤/橙の機能色のみ追加する（装飾目的では使わない）。
+ */
+
+:root {
+  /* 基本3色 */
+  --color-bg: #f8f8f5; /* 紙寄りのオフホワイト */
+  --color-text: #1a1a1a; /* 本文の黒 */
+  --color-accent: #1e3a5f; /* アクセントの紺 */
+
+  /* 補助色（基本3色から派生させた濃淡） */
+  --color-accent-hover: #15293f;
+  --color-accent-soft: #e9edf3; /* 選択中・ホバー時の薄い紺 */
+  --color-surface: #ffffff; /* コード枠・表・入力欄などの面 */
+  --color-muted: #62615c; /* 補足テキスト */
+  --color-border: #d8d5cc; /* 標準の罫線 */
+  --color-border-strong: #b3b0a6; /* 強調したい罫線 */
+
+  /* 採点フィードバック用の機能色 */
+  --color-correct: #1f7a4d;
+  --color-correct-bg: #e7f1ea;
+  --color-wrong: #b8332a;
+  --color-wrong-bg: #f6e7e5;
+  --color-warn: #8a6a1f;
+  --color-warn-bg: #f3ecd7;
+
+  /* フォント。コードは等幅、本文は標準サンセリフ（日本語フォントをフォールバックに含める）。 */
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic",
+    "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, -apple-system, sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono",
+    "BIZ UDGothic", "Noto Sans Mono CJK JP", monospace;
+
+  /* 余白スケール（4pxを基準にする） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* 文字サイズ */
+  --fs-sm: 0.8125rem; /* 13px */
+  --fs-base: 0.9375rem; /* 15px */
+  --fs-md: 1.0625rem; /* 17px */
+  --fs-lg: 1.25rem; /* 20px */
+  --fs-xl: 1.5rem; /* 24px */
+
+  --radius: 3px;
+  --line: 1px solid var(--color-border);
+}
+
+/* 最小限のリセット */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.75;
+  /* 日本語の字面を詰めすぎないよう、文字間は既定のままにする。 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-3);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--fs-xl);
+}
+h2 {
+  font-size: var(--fs-lg);
+}
+h3 {
+  font-size: var(--fs-md);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* コード（インライン・ブロック共通） */
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.9em;
+}
+
+/* 表の基本形。罫線は1pxの線で表現する。 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-sm);
+}
+
+th,
+td {
+  border: var(--line);
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+}
+
+th {
+  background-color: var(--color-accent-soft);
+  font-weight: 600;
+}
+
+/* ボタンの基本形。アクセントの紺を主ボタンに使う。 */
+button {
+  font-family: inherit;
+  font-size: var(--fs-base);
+  cursor: pointer;
+}
+
+/* フォーム部品 */
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: var(--fs-base);
+  color: var(--color-text);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* スクリーンリーダー専用テキスト */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

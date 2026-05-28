@@ -1,0 +1,12 @@
+{
+  "id": "015",
+  "title": "再帰による階乗",
+  "difficulty": 2,
+  "category": "再帰",
+  "code": "○整数型: kaijou(整数型: n)\n  if (n ≦ 1)\n    return 1\n  endif\n  return n × kaijou(n - 1)",
+  "questionText": "kaijou(4) を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "12" }, { "text": "24" }, { "text": "6" }, { "text": "16" }],
+  "correctIndex": 1,
+  "explanation": "n ≦ 1 のとき 1 を返す基底条件があり、そうでなければ n × kaijou(n − 1) を返します。kaijou(4) = 4 × kaijou(3) = 4 × 3 × kaijou(2) = 4 × 3 × 2 × kaijou(1) = 4 × 3 × 2 × 1 = 24 と展開されます。再帰は基底条件が必ず満たされるよう設計しないと止まりません。",
+  "reference": "syntax-recursion"
+}

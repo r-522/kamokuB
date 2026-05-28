@@ -1,0 +1,12 @@
+{
+  "id": "005",
+  "title": "論理演算による象限判定",
+  "difficulty": 2,
+  "category": "分岐",
+  "code": "○文字列型: hantei(整数型: x, 整数型: y)\n  if (x > 0 and y > 0)\n    return \"第1象限\"\n  elseif (x < 0 and y > 0)\n    return \"第2象限\"\n  else\n    return \"その他\"\n  endif",
+  "questionText": "hantei(-3, 5) を呼び出したときの戻り値はどれですか。",
+  "choices": [{ "text": "第1象限" }, { "text": "第2象限" }, { "text": "その他" }, { "text": "エラー" }],
+  "correctIndex": 1,
+  "explanation": "x = -3、y = 5 です。最初の条件 x > 0 and y > 0 は x > 0 が偽なので不成立です。次の x < 0 and y > 0 は両方とも真なので成立し、\"第2象限\" を返します。and は両辺がともに真のときだけ真になります。",
+  "reference": "syntax-branch"
+}

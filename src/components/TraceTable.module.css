@@ -1,0 +1,113 @@
+.pane {
+  font-size: var(--fs-base);
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-md);
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: var(--space-2);
+}
+
+.hint {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.hint code {
+  font-family: var(--font-mono);
+  color: var(--color-text);
+}
+
+.note {
+  color: var(--color-muted);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 100%;
+}
+
+.varHead {
+  font-family: var(--font-mono);
+}
+
+.stepCol {
+  text-align: center;
+  color: var(--color-muted);
+  background: var(--color-accent-soft);
+}
+
+.cell {
+  padding: 0;
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  min-width: 3.5rem;
+  border: none;
+  background: transparent;
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+/* 採点結果の色分け。セル背景で示す。 */
+.correct {
+  background: var(--color-correct-bg);
+}
+
+.wrong {
+  background: var(--color-wrong-bg);
+}
+
+.missing {
+  background: var(--color-warn-bg);
+}
+
+/* 不正解・未入力のセルに、正解値を小さく添える。 */
+.expected {
+  display: block;
+  padding: 0 var(--space-2) var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-wrong);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.primary {
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-accent);
+  color: #fff;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.secondary {
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.score {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}

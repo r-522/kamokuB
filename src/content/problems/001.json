@@ -1,0 +1,23 @@
+{
+  "id": "001",
+  "title": "1 から 5 までの合計",
+  "difficulty": 1,
+  "category": "繰返し",
+  "code": "○整数型: goukei()\n  整数型: i, sum\n  sum ← 0\n  for (i を 1 から 5 まで 1 ずつ増やす)\n    sum ← sum + i\n  endfor\n  return sum",
+  "questionText": "関数 goukei を呼び出したとき、戻り値はいくつになりますか。",
+  "choices": [{ "text": "10" }, { "text": "14" }, { "text": "15" }, { "text": "21" }],
+  "correctIndex": 2,
+  "traceAnswer": {
+    "columns": ["i", "sum"],
+    "steps": [
+      { "step": 1, "line": 3, "values": { "sum": { "kind": "number", "value": 0 } } },
+      { "step": 2, "line": 5, "values": { "i": { "kind": "number", "value": 1 }, "sum": { "kind": "number", "value": 1 } } },
+      { "step": 3, "line": 5, "values": { "i": { "kind": "number", "value": 2 }, "sum": { "kind": "number", "value": 3 } } },
+      { "step": 4, "line": 5, "values": { "i": { "kind": "number", "value": 3 }, "sum": { "kind": "number", "value": 6 } } },
+      { "step": 5, "line": 5, "values": { "i": { "kind": "number", "value": 4 }, "sum": { "kind": "number", "value": 10 } } },
+      { "step": 6, "line": 5, "values": { "i": { "kind": "number", "value": 5 }, "sum": { "kind": "number", "value": 15 } } }
+    ]
+  },
+  "explanation": "sum を 0 に初期化し、i を 1 から 5 まで動かしながら sum に i を加えます。1 + 2 + 3 + 4 + 5 = 15 です。for の「1 から 5 まで」は 5 を含むため、ループは 5 回実行されます。",
+  "reference": "syntax-loop"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "014",
+  "title": "2次元配列の対角和",
+  "difficulty": 3,
+  "category": "配列",
+  "code": "大域: 整数型の配列の配列: m ← {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}\n○整数型: taikaku()\n  整数型: i, s\n  s ← 0\n  for (i を 1 から 3 まで 1 ずつ増やす)\n    s ← s + m[i][i]\n  endfor\n  return s",
+  "questionText": "関数 taikaku を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "15" }, { "text": "12" }, { "text": "18" }, { "text": "10" }],
+  "correctIndex": 0,
+  "traceAnswer": {
+    "columns": ["i", "s"],
+    "steps": [
+      { "step": 1, "line": 4, "values": { "s": { "kind": "number", "value": 0 } } },
+      { "step": 2, "line": 6, "values": { "i": { "kind": "number", "value": 1 }, "s": { "kind": "number", "value": 1 } } },
+      { "step": 3, "line": 6, "values": { "i": { "kind": "number", "value": 2 }, "s": { "kind": "number", "value": 6 } } },
+      { "step": 4, "line": 6, "values": { "i": { "kind": "number", "value": 3 }, "s": { "kind": "number", "value": 15 } } }
+    ]
+  },
+  "explanation": "2 次元配列の要素は m[行][列] で参照します。要素番号は行も列も 1 から始まるため、対角成分は m[1][1] = 1、m[2][2] = 5、m[3][3] = 9 です。合計 15 が戻り値になります。",
+  "reference": "syntax-array"
+}

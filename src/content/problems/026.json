@@ -1,0 +1,53 @@
+{
+  "id": "026",
+  "title": "整列済み配列への挿入",
+  "difficulty": 4,
+  "category": "整列",
+  "code": "大域: 整数型の配列: a ← {2, 4, 6, 8, 0}\n○sounyuu()\n  整数型: i, x\n  x ← 5\n  i ← 4\n  while (i ≧ 1 and a[i] > x)\n    a[i + 1] ← a[i]\n    i ← i - 1\n  endwhile\n  a[i + 1] ← x",
+  "questionText": "手続 sounyuu を呼び出した後、大域配列 a の内容はどれになりますか。",
+  "choices": [
+    { "text": "{2, 4, 5, 6, 8}" },
+    { "text": "{2, 4, 6, 8, 5}" },
+    { "text": "{2, 4, 5, 8, 6}" },
+    { "text": "{5, 2, 4, 6, 8}" }
+  ],
+  "correctIndex": 0,
+  "traceAnswer": {
+    "columns": ["i", "x", "a"],
+    "steps": [
+      { "step": 1, "line": 4, "values": { "x": { "kind": "number", "value": 5 } } },
+      { "step": 2, "line": 5, "values": { "i": { "kind": "number", "value": 4 }, "x": { "kind": "number", "value": 5 } } },
+      { "step": 3, "line": 7, "values": {
+        "i": { "kind": "number", "value": 3 },
+        "a": { "kind": "array", "value": [
+          { "kind": "number", "value": 2 },
+          { "kind": "number", "value": 4 },
+          { "kind": "number", "value": 6 },
+          { "kind": "number", "value": 8 },
+          { "kind": "number", "value": 8 }
+        ] }
+      } },
+      { "step": 4, "line": 7, "values": {
+        "i": { "kind": "number", "value": 2 },
+        "a": { "kind": "array", "value": [
+          { "kind": "number", "value": 2 },
+          { "kind": "number", "value": 4 },
+          { "kind": "number", "value": 6 },
+          { "kind": "number", "value": 6 },
+          { "kind": "number", "value": 8 }
+        ] }
+      } },
+      { "step": 5, "line": 10, "values": {
+        "a": { "kind": "array", "value": [
+          { "kind": "number", "value": 2 },
+          { "kind": "number", "value": 4 },
+          { "kind": "number", "value": 5 },
+          { "kind": "number", "value": 6 },
+          { "kind": "number", "value": 8 }
+        ] }
+      } }
+    ]
+  },
+  "explanation": "整列済みの {2, 4, 6, 8} に x = 5 を割り込ませる手続です。末尾から見ていき、x より大きい要素を1つ右へずらします。8 → 6 と右にずらした後、a[2] = 4 は x より小さいので停止し、空いた a[3] に x を入れて {2, 4, 5, 6, 8} になります。条件 i ≧ 1 and a[i] > x の前半は配列の左端を超えないための番兵的なガードです。",
+  "reference": "syntax-sort"
+}

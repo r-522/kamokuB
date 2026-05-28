@@ -1,0 +1,19 @@
+{
+  "id": "010",
+  "title": "最大公約数（ユークリッドの互除法）",
+  "difficulty": 3,
+  "category": "繰返し",
+  "code": "○整数型: gcd(整数型: a, 整数型: b)\n  整数型: r\n  while (b ≠ 0)\n    r ← a % b\n    a ← b\n    b ← r\n  endwhile\n  return a",
+  "questionText": "gcd(12, 8) を呼び出したときの戻り値はいくつになりますか。",
+  "choices": [{ "text": "2" }, { "text": "4" }, { "text": "8" }, { "text": "12" }],
+  "correctIndex": 1,
+  "traceAnswer": {
+    "columns": ["a", "b", "r"],
+    "steps": [
+      { "step": 1, "line": 4, "values": { "a": { "kind": "number", "value": 8 }, "b": { "kind": "number", "value": 4 }, "r": { "kind": "number", "value": 4 } } },
+      { "step": 2, "line": 4, "values": { "a": { "kind": "number", "value": 4 }, "b": { "kind": "number", "value": 0 }, "r": { "kind": "number", "value": 0 } } }
+    ]
+  },
+  "explanation": "% は剰余（割った余り）を表します。a を b で割った余り r を求め、a に b、b に r を代入する操作を b が 0 になるまで繰り返します。12 と 8 → 8 と 4 → 4 と 0 となり、b が 0 になった時点の a = 4 が最大公約数です。",
+  "reference": "syntax-loop"
+}
